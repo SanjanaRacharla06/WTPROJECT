@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #1f2937;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .logo-badge {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.625rem 1.125rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .widget {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Profile Card */
+        .profile-card {
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .profile-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .profile-email {
+            color: #6b7280;
+            font-size: 0.9375rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .points-badge {
+            background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .points-value {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .points-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Stats Grid */
+        .stats-widget {
+            padding: 2rem;
+        }
+
+        .widget-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* Badges Section */
+        .badges-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .badge-card {
+            background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .badge-card.earned {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-color: #667eea;
+        }
+
+        .badge-card.locked {
+            opacity: 0.5;
+        }
+
+        .badge-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #111827;
+            font-size: 1rem;
+        }
+
+        .badge-description {
+            font-size: 0.75rem;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+
+        .badge-status {
+            margin-top: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        /* Settings Form */
+        .settings-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.9375rem;
+        }
+
+        .form-input {
+            padding: 0.875rem 1.25rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+            color: #111827;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            display: none;
+            margin-top: 0.25rem;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .form-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .widget {
+                padding: 1.5rem;
+            }
+
+            .badges-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                StudyMate
+            </div>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="subjects.html">Subjects</a>
+                <a href="timer.html">Timer</a>
+                <a href="profile.html" class="active">Profile</a>
+                <button id="logout-btn" class="btn-logout">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="profile-grid">
+            <!-- Profile Card -->
+            <div class="widget profile-card">
+                <div class="profile-avatar">👤</div>
+                <h2 class="profile-name" id="user-name">Student Name</h2>
+                <p class="profile-email" id="user-email">student@example.com</p>
+                <div class="points-badge">
+                    <div class="points-value" id="total-points">0</div>
+                    <div class="points-label">Total Points</div>
+                </div>
+            </div>
+            
+            <!-- Stats Overview -->
+            <div class="widget stats-widget">
+                <h2 class="widget-title">📊 Your Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-value" id="study-streak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-value" id="total-subjects">0</div>
+                        <div class="stat-label">Subjects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="completed-tasks">0</div>
+                        <div class="stat-label">Tasks Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value" id="pomodoro-sessions">0</div>
+                        <div class="stat-label">Pomodoros</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Badges Section -->
+        <div class="widget">
+            <h2 class="badges-title">🏆 Achievements & Badges</h2>
+            <div id="badges-gallery" class="badges-grid">
+                <!-- Badges will be rendered here -->
+            </div>
+        </div>
+        
+        <!-- Account Settings -->
+        <div class="widget" style="margin-top: 2rem;">
+            <h2 class="widget-title">⚙️ Account Settings</h2>
+            <form id="profile-form" class="settings-form" novalidate>
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="fullname" class="form-input" placeholder="Your name" required>
+                    <div class="error-message" id="name-error">Name must be at least 3 characters</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                    <div class="error-message" id="email-error">Please enter a valid email ending with .com</div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" id="delete-account" class="btn btn-danger">Delete Account</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Check authentication
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = localStorage.getItem('studyMateUser');
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+            
+            // Logout
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('studyMateUser');
+                    window.location.href = 'login.html';
+                }
+            });
+            
+            loadProfile();
+            loadStats();
+            loadBadges();
+        });
+        
+        function loadProfile() {
+            const user = JSON.parse(localStorage.getItem('studyMateUser') || '{}');
+            document.getElementById('user-name').textContent = user.fullname || 'Student';
+            document.getElementById('user-email').textContent = user.email || 'student@example.com';
+            document.getElementById('fullname').value = user.fullname || '';
+            document.getElementById('email').value = user.email || '';
+        }
+        
+        function loadStats() {
+            // Load various stats from localStorage
+            const user = JSON.parse(localStorage.getItem('studyMateUser') || '{}');
+            const userEmail = user.email;
+            
+            if (!userEmail) return;
+            
+            const timerStats = JSON.parse(localStorage.getItem('timerStats') || '{"totalSessions": 0}');
+            const subjects = JSON.parse(localStorage.getItem('studyMateSubjects') || '[]');
+            const db = JSON.parse(localStorage.getItem(`studyMateDB_${userEmail}`) || '{"userStats": {"points": 0, "streak": 0}, "tasks": []}');
+            
+            const completedTasks = db.tasks ? db.tasks.filter(t => t.done).length : 0;
+            
+            document.getElementById('total-points').textContent = db.userStats?.points || 0;
+            document.getElementById('study-streak').textContent = db.userStats?.streak || 0;
+            document.getElementById('total-subjects').textContent = subjects.length;
+            document.getElementById('completed-tasks').textContent = completedTasks;
+            document.getElementById('pomodoro-sessions').textContent = timerStats.totalSessions;
+        }
+        
+        function loadBadges() {
+            // Get stats from localStorage
+            const user = JSON.parse(localStorage.getItem('studyMateUser') || '{}');
+            const userEmail = user.email;
+            
+            if (!userEmail) return;
+            
+            const timerStats = JSON.parse(localStorage.getItem('timerStats') || '{"totalSessions": 0, "streak": 0}');
+            const subjects = JSON.parse(localStorage.getItem('studyMateSubjects') || '[]');
+            const db = JSON.parse(localStorage.getItem(`studyMateDB_${userEmail}`) || '{"userStats": {"points": 0}, "tasks": []}');
+            
+            // Calculate completed tasks across all subjects
+            let completedTasks = 0;
+            subjects.forEach(subject => {
+                if (subject.tasks) {
+                    completedTasks += subject.tasks.filter(task => task.completed).length;
+                }
+            });
+            
+            const totalPoints = db.userStats?.points || 0;
+            const totalSessions = timerStats.totalSessions || 0;
+            
+            const badges = [
+                { 
+                    icon: '🌱', 
+                    name: 'Newbie', 
+                    description: 'Started your journey', 
+                    earned: totalSessions >= 1 || subjects.length >= 1 || completedTasks >= 1
+                },
+                { 
+                    icon: '🧑‍🎓', 
+                    name: 'Apprentice', 
+                    description: 'Completed 10 sessions', 
+                    earned: totalSessions >= 10
+                },
+                { 
+                    icon: '📚', 
+                    name: 'Scholar', 
+                    description: 'Earned 500 points', 
+                    earned: totalPoints >= 500
+                },
+                { 
+                    icon: '👑', 
+                    name: 'Master', 
+                    description: 'Earned 1000 points', 
+                    earned: totalPoints >= 1000
+                },
+                { 
+                    icon: '✅', 
+                    name: 'Task Starter', 
+                    description: 'Completed first task', 
+                    earned: completedTasks >= 1
+                },
+                { 
+                    icon: '💥', 
+                    name: 'Task Crusher', 
+                    description: 'Completed 25 tasks', 
+                    earned: completedTasks >= 25
+                },
+            ];
+            
+            const gallery = document.getElementById('badges-gallery');
+            gallery.innerHTML = badges.map(badge => `
+                <div class="badge-card ${badge.earned ? 'earned' : 'locked'}">
+                    <div class="badge-icon">${badge.icon}</div>
+                    <div class="badge-name">${badge.name}</div>
+                    <div class="badge-description">${badge.description}</div>
+                    ${badge.earned ? '<div class="badge-status">✓ Unlocked</div>' : ''}
+                </div>
+            `).join('');
+        }
+        
+        // Form validation
+        document.getElementById('profile-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const fullname = document.getElementById('fullname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            let isValid = true;
+            
+            if (fullname.length < 3) {
+                document.getElementById('name-error').classList.add('show');
+                isValid = false;
+            } else {
+                document.getElementById('name-error').classList.remove('show');
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.com$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('email-error').classList.add('show');
+                isValid = false;
+            } else {
+                document.getElementById('email-error').classList.remove('show');
+            }
+            
+            if (isValid) {
+                const user = JSON.parse(localStorage.getItem('studyMateUser') || '{}');
+                user.fullname = fullname;
+                user.email = email;
+                localStorage.setItem('studyMateUser', JSON.stringify(user));
+                alert('✅ Profile updated successfully!');
+                loadProfile();
+            }
+        });
+        
+        document.getElementById('delete-account').addEventListener('click', () => {
+            if (confirm('⚠️ Are you sure you want to delete your account? This action cannot be undone.')) {
+                if (confirm('🚨 Really delete? All your data will be lost forever!')) {
+                    localStorage.clear();
+                    alert('Account deleted. Goodbye! 👋');
+                    window.location.href = 'index.html';
+                }
+            }
+        });
+    </script>
+    
+</body>
+</html>
+

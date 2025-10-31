@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+        
+        /* Modern Admin Header */
+        .admin-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 1.25rem 2rem;
+            box-shadow: 0 4px 20px rgba(30, 64, 175, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .admin-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        
+        .admin-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        .admin-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .admin-nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: all 0.2s ease;
+        }
+        
+        .admin-nav a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+        
+        .admin-nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 0 0.5rem;
+        }
+        
+        .logout-btn {
+            padding: 0.625rem 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-1px);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+        
+        .page-subtitle {
+            color: #64748b;
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        /* Modern Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            padding: 2rem;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .stat-card:hover::before {
+            width: 100%;
+            opacity: 0.05;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: var(--accent-color);
+            opacity: 0.1;
+        }
+        
+        .stat-value {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+        }
+        
+        .stat-change.positive {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .stat-change.negative {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .content-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        
+        .content-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        
+        /* Activity Feed */
+        .activity-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: #f8fafc;
+            transition: all 0.2s ease;
+        }
+        
+        .activity-item:hover {
+            background: #f1f5f9;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            flex-shrink: 0;
+        }
+        
+        .activity-icon.blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .activity-icon.green {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .activity-icon.yellow {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+        }
+        
+        .activity-description {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .action-btn {
+            padding: 1rem 1.25rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .action-btn.blue {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .action-btn.blue:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+        
+        .action-btn.green {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        
+        .action-btn.green:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .action-btn.orange {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        
+        .action-btn.orange:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+        }
+        
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .admin-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            main {
+                padding: 1.5rem 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="admin-header-content">
+            <div class="admin-logo">
+                <div class="admin-logo-icon">🔐</div>
+                <span>Admin Dashboard</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="admin-dashboard.html" class="active">Dashboard</a>
+                <a href="admin-students.html">Students</a>
+                <a href="admin-subjects.html">Subjects</a>
+                <a href="admin-reports.html">Reports</a>
+                <div class="nav-divider"></div>
+                <button class="logout-btn" id="admin-logout">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="page-title">Welcome back, Admin 👋</h1>
+        <p class="page-subtitle">Here's what's happening with your platform today</p>
+
+        <div class="stats-grid">
+            <div class="stat-card" style="--accent-color: #3b82f6;">
+                <div class="stat-header">
+                    <div class="stat-icon">👥</div>
+                </div>
+                <div class="stat-value" id="total-students">0</div>
+                <div class="stat-label">Total Students</div>
+                <div class="stat-change positive" id="students-change" style="display: none;">↑ New students</div>
+            </div>
+            
+            <div class="stat-card" style="--accent-color: #10b981;">
+                <div class="stat-header">
+                    <div class="stat-icon">✅</div>
+                </div>
+                <div class="stat-value" id="active-students">0</div>
+                <div class="stat-label">Active Today</div>
+                <div class="stat-change positive" id="active-change" style="display: none;">Currently active</div>
+            </div>
+            
+            <div class="stat-card" style="--accent-color: #f59e0b;">
+                <div class="stat-header">
+                    <div class="stat-icon">📚</div>
+                </div>
+                <div class="stat-value" id="total-courses">0</div>
+                <div class="stat-label">Total Courses</div>
+                <div class="stat-change positive" id="courses-change" style="display: none;">Available courses</div>
+            </div>
+            
+            <div class="stat-card" style="--accent-color: #8b5cf6;">
+                <div class="stat-header">
+                    <div class="stat-icon">⏱️</div>
+                </div>
+                <div class="stat-value" id="total-sessions">0</div>
+                <div class="stat-label">Study Sessions</div>
+                <div class="stat-change positive" id="sessions-change" style="display: none;">Completed sessions</div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2 class="content-card-title">Recent Activity</h2>
+                    <span style="color: #64748b; font-size: 0.875rem;">Last 24 hours</span>
+                </div>
+                <div class="activity-feed" id="activity-feed">
+                    <!-- Activity items will be dynamically loaded -->
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="content-card-header">
+                    <h2 class="content-card-title">Quick Actions</h2>
+                </div>
+                <div class="quick-actions">
+                    <a href="admin-students.html" class="action-btn blue">
+                        <span>👥</span>
+                        <span>Manage Students</span>
+                    </a>
+                    <a href="admin-subjects.html" class="action-btn green">
+                        <span>📚</span>
+                        <span>Manage Subjects</span>
+                    </a>
+                    <a href="admin-reports.html" class="action-btn orange">
+                        <span>📊</span>
+                        <span>View Reports</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Check admin authentication
+        window.addEventListener('DOMContentLoaded', () => {
+            const admin = localStorage.getItem('studyMateAdmin');
+            if (!admin) {
+                window.location.href = 'admin-login.html';
+            }
+            
+            loadDashboardStats();
+            
+            // Logout redirects to login.html
+            document.getElementById('admin-logout').addEventListener('click', () => {
+                if (confirm('Logout from admin panel?')) {
+                    localStorage.removeItem('studyMateAdmin');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+        
+        function loadDashboardStats() {
+            // Get actual data from localStorage
+            const students = JSON.parse(localStorage.getItem('adminStudents') || '[]');
+            const courses = JSON.parse(localStorage.getItem('adminCourses') || '[]');
+            
+            // Calculate total sessions from all students' timer stats
+            let totalSessions = 0;
+            const allUsers = JSON.parse(localStorage.getItem('studyMateUsers') || '{}');
+            Object.values(allUsers).forEach(user => {
+                if (user.timerStats) {
+                    totalSessions += user.timerStats.totalSessions || 0;
+                }
+            });
+            
+            // If no user data, check global timerStats
+            if (totalSessions === 0) {
+                const timerStats = JSON.parse(localStorage.getItem('timerStats') || '{}');
+                totalSessions = timerStats.totalSessions || 0;
+            }
+            
+            // Calculate active students (those with lastActive in last 24 hours)
+            const now = Date.now();
+            const oneDayAgo = now - (24 * 60 * 60 * 1000);
+            const activeStudents = students.filter(student => {
+                // If student has timestamp, check if within 24 hours
+                if (student.lastActiveTimestamp) {
+                    return student.lastActiveTimestamp > oneDayAgo;
+                }
+                // Otherwise consider "Just now" or recent text as active
+                return student.lastActive === 'Just now' || 
+                       student.lastActive.includes('hour') || 
+                       student.lastActive.includes('minute');
+            }).length;
+            
+            // Update stat values
+            document.getElementById('total-students').textContent = students.length;
+            document.getElementById('active-students').textContent = activeStudents;
+            document.getElementById('total-courses').textContent = courses.length;
+            document.getElementById('total-sessions').textContent = totalSessions;
+            
+            // Show/hide stat changes based on data availability
+            if (students.length > 0) {
+                document.getElementById('students-change').style.display = 'inline-flex';
+                document.getElementById('students-change').textContent = `${students.length} registered`;
+            }
+            
+            if (activeStudents > 0) {
+                document.getElementById('active-change').style.display = 'inline-flex';
+                document.getElementById('active-change').textContent = `${activeStudents} active now`;
+            }
+            
+            if (courses.length > 0) {
+                document.getElementById('courses-change').style.display = 'inline-flex';
+                document.getElementById('courses-change').textContent = `${courses.length} available`;
+            }
+            
+            if (totalSessions > 0) {
+                document.getElementById('sessions-change').style.display = 'inline-flex';
+                document.getElementById('sessions-change').textContent = `${totalSessions} completed`;
+            }
+        }
+    </script>
+</body>
+</html>

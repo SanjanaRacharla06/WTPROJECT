@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.25rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        nav a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.625rem 1.125rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        nav a:hover, nav a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        button {
+            padding: 0.625rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .btn-logout {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+        
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+        
+        main {
+            max-width: 1600px;
+            margin: 2rem auto;
+            padding: 0 2rem 2rem 2rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .widget {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .widget:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            transform: translateY(-4px);
+        }
+        
+        .widget h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .widget h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #475569;
+            margin: 1.5rem 0 0.75rem 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.75rem;
+        }
+        
+        /* Timer Widget */
+        .timer-widget {
+            grid-column: span 1;
+            text-align: center;
+        }
+        
+        .timer-circle {
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 2rem auto;
+            position: relative;
+        }
+        
+        .timer-svg {
+            transform: rotate(-90deg);
+        }
+        
+        .timer-bg {
+            fill: none;
+            stroke: #f1f5f9;
+            stroke-width: 12;
+        }
+        
+        .timer-progress {
+            fill: none;
+            stroke: url(#gradient);
+            stroke-width: 12;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s linear;
+        }
+        
+        .timer-display {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+        
+        .timer-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: -1rem;
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-timer {
+            padding: 0.875rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+        }
+        
+        .btn-start {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-start:hover {
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-pause {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-pause:hover {
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+        
+        .btn-reset {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        
+        .btn-reset:hover {
+            background: #e2e8f0;
+        }
+        
+        /* Progress Widget */
+        .progress-widget {
+            grid-column: span 1;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border: 2px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            border-color: #667eea;
+            transform: translateX(4px);
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        .badge {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 12px;
+            border: 2px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+        
+        .badge:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+        }
+        
+        .badge-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .badge-name {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        
+        /* Subjects Widget */
+        .subjects-widget {
+            grid-column: span 1;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn-add {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.875rem 1.5rem;
+            white-space: nowrap;
+        }
+        
+        .btn-add:hover {
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .subject-list {
+            list-style: none;
+        }
+        
+        .subject-item {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #f1f5f9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .subject-item:hover, .subject-item.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateX(8px);
+        }
+        
+        .subject-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .btn-delete {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            padding: 0.5rem 0.875rem;
+            font-size: 0.875rem;
+        }
+        
+        .subject-item:hover .btn-delete,
+        .subject-item.active .btn-delete {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        /* Tasks Widget */
+        .tasks-widget {
+            grid-column: span 2;
+        }
+        
+        .task-item {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 2px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+        
+        .task-item:hover {
+            border-color: #667eea;
+            transform: translateX(4px);
+        }
+        
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .task-checkbox:hover {
+            border-color: #667eea;
+        }
+        
+        .task-checkbox.checked {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-color: #10b981;
+            position: relative;
+        }
+        
+        .task-checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+        
+        .task-text {
+            flex: 1;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        
+        .task-item.done .task-text {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+        
+        /* Quote Widget */
+        .quote-widget {
+            grid-column: span 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .quote-widget h2 {
+            color: #ffffff;
+        }
+        
+        .quote-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            font-weight: 500;
+        }
+        
+        .quote-author {
+            display: none;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #94a3b8;
+        }
+        
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .tasks-widget {
+                grid-column: span 2;
+            }
+            
+            .quote-widget {
+                grid-column: span 2;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-widget,
+            .progress-widget,
+            .subjects-widget,
+            .tasks-widget,
+            .quote-widget {
+                grid-column: span 1;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                StudyMate
+            </div>
+            <nav>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="subjects.html">Subjects</a>
+                <a href="timer.html">Timer</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+            <div class="header-actions">
+                <button id="logout-btn" class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </header>   
+
+    <main>
+        <div class="dashboard-grid">
+            <!-- Timer Widget -->
+            <div class="widget timer-widget">
+                <h2>⏱️ Pomodoro Timer</h2>
+                <div class="timer-circle">
+                    <svg class="timer-svg" width="240" height="240" viewBox="0 0 240 240">
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="timer-bg" cx="120" cy="120" r="100"></circle>
+                        <circle class="timer-progress" cx="120" cy="120" r="100" 
+                                stroke-dasharray="628.32" stroke-dashoffset="0"></circle>
+                    </svg>
+                    <div class="timer-display" id="timer-text">25:00</div>
+                </div>
+                <div class="timer-label">Focus Time</div>
+                <div class="timer-controls">
+                    <button id="start-timer" class="btn-timer btn-start">Start</button>
+                    <button id="pause-timer" class="btn-timer btn-pause">Pause</button>
+                    <button id="reset-timer" class="btn-timer btn-reset">Reset</button>
+                </div>
+            </div>
+
+            <!-- Progress Widget -->
+            <div class="widget progress-widget">
+                <h2>📊 Your Progress</h2>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-label">Study Streak</div>
+                    <div class="stat-value"><span id="streak-count">0</span> days</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-label">Total Points</div>
+                    <div class="stat-value" id="points-count">0</div>
+                </div>
+                <h3>Badges</h3>
+                <div class="badges-grid" id="badges-list">
+                    <!-- Badges will be dynamically added here -->
+                </div>
+                <div class="empty-state" id="badges-empty" style="display: none;">
+                    <div class="empty-icon">🏆</div>
+                    <p>Complete study sessions to earn badges!</p>
+                </div>
+            </div>
+
+            <!-- Subjects Widget -->
+            <div class="widget subjects-widget">
+                <h2>📚 Subjects</h2>
+                <div class="input-group">
+                    <input type="text" id="new-subject-input" placeholder="Add a new subject...">
+                    <button id="add-subject-btn" class="btn-add">Add</button>
+                </div>
+                <ul id="subject-list" class="subject-list">
+                    <!-- Subjects will be dynamically added here -->
+                </ul>
+                <div class="empty-state" id="subjects-empty" style="display: none;">
+                    <div class="empty-icon">📖</div>
+                    <p>No subjects yet. Add one to get started!</p>
+                </div>
+            </div>
+
+            <!-- Tasks Widget -->
+            <div class="widget tasks-widget">
+                <h2>✅ Tasks for <span id="selected-subject-name">...</span></h2>
+                <div class="input-group">
+                    <input type="text" id="new-task-input" placeholder="Add a new task...">
+                    <button id="add-task-btn" class="btn-add">Add Task</button>
+                </div>
+                <h3>To-Do</h3>
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks will be dynamically added here -->
+                </ul>
+                <h3>Done</h3>
+                <ul id="done-list" class="task-list">
+                    <!-- Completed tasks will be dynamically added here -->
+                </ul>
+                <div class="empty-state" id="tasks-empty" style="display: none;">
+                    <div class="empty-icon">📝</div>
+                    <p>No tasks yet. Select a subject and add tasks!</p>
+                </div>
+            </div>
+
+            <!-- Quote Widget -->
+            <div class="widget quote-widget">
+                <h2>💡 Motivation</h2>
+                <p class="quote-text" id="quote-text">"A real friend is one who walks in when the rest of the world walks out."</p>
+                <span class="quote-author" id="quote-author">— Walter Winchell</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Motivational quotes array
+        const quotes = [
+            "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+            "Believe you can and you're halfway there.",
+            "The only way to do great work is to love what you do.",
+            "Don't watch the clock; do what it does. Keep going.",
+            "The future belongs to those who believe in the beauty of their dreams.",
+            "It does not matter how slowly you go as long as you do not stop.",
+            "Everything you've ever wanted is on the other side of fear.",
+            "Believe in yourself. You are braver than you think, more talented than you know, and capable of more than you imagine.",
+            "I learned that courage was not the absence of fear, but the triumph over it.",
+            "Opportunities don't happen. You create them.",
+            "Try not to become a person of success, but rather try to become a person of value.",
+            "Great things never come from comfort zones.",
+            "Dream it. Wish it. Do it.",
+            "Success doesn't just find you. You have to go out and get it.",
+            "The harder you work for something, the greater you'll feel when you achieve it.",
+            "Dream bigger. Do bigger.",
+            "Don't stop when you're tired. Stop when you're done.",
+            "Wake up with determination. Go to bed with satisfaction.",
+            "Do something today that your future self will thank you for.",
+            "Little things make big days.",
+            "It's going to be hard, but hard does not mean impossible.",
+            "Don't wait for opportunity. Create it.",
+            "Sometimes we're tested not to show our weaknesses, but to discover our strengths.",
+            "The key to success is to focus on goals, not obstacles.",
+            "Dream it. Believe it. Build it."
+        ];
+        
+        // Function to get random quote
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            return quotes[randomIndex];
+        }
+        
+        // Check if user is logged in
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = localStorage.getItem('studyMateUser');
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+            
+            // Set random quote on page load
+            document.getElementById('quote-text').textContent = `"${getRandomQuote()}"`;
+            
+            // Initialize localStorage data structures if they don't exist
+            if (!localStorage.getItem('timerStats')) {
+                localStorage.setItem('timerStats', JSON.stringify({ streak: 0, totalSessions: 0 }));
+            }
+            if (!localStorage.getItem('studyMateSubjects')) {
+                localStorage.setItem('studyMateSubjects', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('studyMateBadges')) {
+                localStorage.setItem('studyMateBadges', JSON.stringify([]));
+            }
+            
+            // Initialize streak from localStorage
+            const streakElement = document.getElementById('streak-count');
+            if (streakElement) {
+                const timerStats = JSON.parse(localStorage.getItem('timerStats') || '{"streak": 0, "totalSessions": 0}');
+                streakElement.textContent = timerStats.streak || 0;
+            }
+            
+            // Render badges
+            renderBadges();
+            
+            // Initialize subjects and tasks
+            renderSubjects();
+            
+            // Add Subject functionality
+            const addSubjectBtn = document.getElementById('add-subject-btn');
+            const subjectInput = document.getElementById('new-subject-input');
+            
+            addSubjectBtn.addEventListener('click', () => {
+                const subjectName = subjectInput.value.trim();
+                if (subjectName) {
+                    let subjects = JSON.parse(localStorage.getItem('studyMateSubjects') || '[]');
+                    const newSubject = {
+                        id: Date.now().toString(),
+                        name: subjectName,
+                        taskCount: 0,
+                        progress: 0
+                    };
+                    subjects.push(newSubject);
+                    localStorage.setItem('studyMateSubjects', JSON.stringify(subjects));
+                    subjectInput.value = '';
+                    renderSubjects();
+                }
+            });
+            
+            // Add Task functionality
+            const addTaskBtn = document.getElementById('add-task-btn');
+            const taskInput = document.getElementById('new-task-input');
+            let currentSubjectId = null;
+            
+            addTaskBtn.addEventListener('click', () => {
+                const taskName = taskInput.value.trim();
+                if (taskName && currentSubjectId) {
+                    let subjects = JSON.parse(localStorage.getItem('studyMateSubjects') || '[]');
+                    const subject = subjects.find(s => s.id === currentSubjectId);
+                    if (subject) {
+                        if (!subject.tasks) subject.tasks = [];
+                        subject.tasks.push({
+                            id: Date.now().toString(),
+                            name: taskName,
+                            completed: false
+                        });
+                        subject.taskCount = subject.tasks.length;
+                        localStorage.setItem('studyMateSubjects', JSON.stringify(subjects));
+                        taskInput.value = '';
+                        renderTasks(currentSubjectId);
+                        renderSubjects(); // Update subject list to show new task count
+                    }
+                }
+            });
+            
+            // Render subjects function
+            function renderSubjects() {
+                const subjectList = document.getElementById('subject-list');
+                const emptyState = document.getElementById('subjects-empty');
+                const subjects = JSON.parse(localStorage.getItem('studyMateSubjects') || '[]');
+                
+                if (subjects.length === 0) {
+                    subjectList.style.display = 'none';
+                    emptyState.style.display = 'block';
+                } else {
+                    subjectList.style.display = 'block';
+                    emptyState.style.display = 'none';
+                    subjectList.innerHTML = subjects.map(subject => `
+                        <li onclick="selectSubject('${subject.id}')" style="cursor: pointer; padding: 10px; margin-bottom: 5px; background: rgba(102, 126, 234, 0.1); border-radius: 8px; transition: all 0.3s;">
+                            <strong>${subject.name}</strong> (${subject.taskCount || 0} tasks)
+                        </li>
+                    `).join('');
+                }
+            }
+            
+            // Select subject function
+            window.selectSubject = function(subjectId) {
+                currentSubjectId = subjectId;
+                const subjects = JSON.parse(localStorage.getItem('studyMateSubjects') || '[]');
+                const subject = subjects.find(s => s.id === subjectId);
+                if (subject) {
+                    document.getElementById('selected-subject-name').textContent = subject.name;
+                    renderTasks(subjectId);
+                }
+            };
+            
+            // Render tasks function
+            function renderTasks(subjectId) {
+                const taskList = document.getElementById('task-list');
+                const doneList = document.getElementById('done-list');
+                const emptyState = document.getElementById('tasks-empty');
+                const subjects = JSON.parse(localStorage.getItem('studyMateSubjects') || '[]');
+                const subject = subjects.find(s => s.id === subjectId);
+                
+                if (!subject || !subject.tasks || subject.tasks.length === 0) {
+                    taskList.innerHTML = '';
+                    doneList.innerHTML = '';
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                    const todoTasks = subject.tasks.filter(t => !t.completed);
+                    const doneTasks = subject.tasks.filter(t => t.completed);
+                    
+                    taskList.innerHTML = todoTasks.map(task => `
+                        <li style="padding: 10px; margin-bottom: 5px; background: rgba(102, 126, 234, 0.1); border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                            <span>${task.name}</span>
+                            <button onclick="toggleTask('${subjectId}', '${task.id}')" style="padding: 5px 10px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">✓</button>
+                        </li>
+                    `).join('');
+                    
+                    doneList.innerHTML = doneTasks.map(task => `
+                        <li style="padding: 10px; margin-bottom: 5px; background: rgba(102, 126, 234, 0.05); border-radius: 8px; text-decoration: line-through; opacity: 0.7;">
+                            ${task.name}
+                        </li>
+                    `).join('');
+                }
+            }
+            
+            // Toggle task completion
+            window.toggleTask = function(subjectId, taskId) {
+                let subjects = JSON.parse(localStorage.getItem('studyMateSubjects') || '[]');
+                const subject = subjects.find(s => s.id === subjectId);
+                if (subject && subject.tasks) {
+                    const task = subject.tasks.find(t => t.id === taskId);
+                    if (task) {
+                        task.completed = !task.completed;
+                        localStorage.setItem('studyMateSubjects', JSON.stringify(subjects));
+                        renderTasks(subjectId);
+                    }
+                }
+            };
+            
+            // Render badges function
+            function renderBadges() {
+                const badgesList = document.getElementById('badges-list');
+                const emptyState = document.getElementById('badges-empty');
+                const badges = JSON.parse(localStorage.getItem('studyMateBadges') || '[]');
+                const timerStats = JSON.parse(localStorage.getItem('timerStats') || '{"streak": 0, "totalSessions": 0}');
+                
+                // Define available badges with earning conditions
+                const availableBadges = [
+                    { id: 'first-step', icon: '🏆', name: 'First Step', condition: timerStats.totalSessions >= 1 },
+                    { id: 'focused', icon: '🎯', name: 'Focused', condition: timerStats.streak >= 3 },
+                    { id: 'dedicated', icon: '⚡', name: 'Dedicated', condition: timerStats.totalSessions >= 10 },
+                    { id: 'unstoppable', icon: '🔥', name: 'Unstoppable', condition: timerStats.streak >= 7 }
+                ];
+                
+                // Filter earned badges
+                const earnedBadges = availableBadges.filter(badge => badge.condition);
+                
+                if (earnedBadges.length === 0) {
+                    badgesList.style.display = 'none';
+                    emptyState.style.display = 'block';
+                } else {
+                    badgesList.style.display = 'grid';
+                    emptyState.style.display = 'none';
+                    badgesList.innerHTML = earnedBadges.map(badge => `
+                        <div class="badge">
+                            <div class="badge-icon">${badge.icon}</div>
+                            <div class="badge-name">${badge.name}</div>
+                        </div>
+                    `).join('');
+                }
+            }
+            
+            // Logout functionality
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('studyMateUser');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

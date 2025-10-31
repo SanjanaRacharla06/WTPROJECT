@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Pomodoro Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #1f2937;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .logo-badge {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.625rem 1.125rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .timer-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .timer-widget {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .timer-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .timer-subtitle {
+            color: #6b7280;
+            margin-bottom: 3rem;
+            font-size: 0.9375rem;
+        }
+
+        .timer-display-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto 3rem;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-circle.bg {
+            fill: none;
+            stroke: #f3f4f6;
+        }
+
+        .progress-ring-circle.current {
+            fill: none;
+            stroke: url(#gradient);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.3s;
+        }
+
+        #timer-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            font-weight: 800;
+            color: #111827;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-mode {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-timer {
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-pause {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-pause:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-reset {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Stats Widget */
+        .stats-widget {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .stats-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Settings Widget */
+        .settings-widget {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .settings-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .setting-input {
+            padding: 0.625rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: #111827;
+            width: 100px;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        .setting-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .setting-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .btn-save {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Mode Selector */
+        .mode-selector {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .mode-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            color: #6b7280;
+        }
+
+        .mode-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .timer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .timer-display-wrapper {
+                width: 280px;
+                height: 280px;
+            }
+
+            #timer-text {
+                font-size: 4rem;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .timer-widget {
+                padding: 2rem 1.5rem;
+            }
+
+            .timer-display-wrapper {
+                width: 240px;
+                height: 240px;
+            }
+
+            #timer-text {
+                font-size: 3rem;
+            }
+
+            .timer-controls {
+                flex-direction: column;
+            }
+
+            .btn-timer {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                StudyMate
+            </div>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="subjects.html">Subjects</a>
+                <a href="timer.html" class="active">Timer</a>
+                <a href="profile.html">Profile</a>
+                <button id="logout-btn" class="btn-logout">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="timer-container">
+            <div class="timer-widget">
+                <h1 class="timer-title">⏱️ Focus Timer</h1>
+                <p class="timer-subtitle">Stay focused with the Pomodoro Technique</p>
+                
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="work">Work</button>
+                    <button class="mode-btn" data-mode="break">Break</button>
+                </div>
+                
+                <div class="timer-display-wrapper">
+                    <svg class="progress-ring" width="320" height="320">
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="progress-ring-circle bg" stroke-width="20" cx="160" cy="160" r="140"></circle>
+                        <circle class="progress-ring-circle current" stroke-width="20" cx="160" cy="160" r="140"></circle>
+                    </svg>
+                    <div class="timer-mode" id="timer-mode">WORK MODE</div>
+                    <div id="timer-text">25:00</div>
+                </div>
+                
+                <div class="timer-controls">
+                    <button id="start-timer" class="btn-timer btn-start">Start</button>
+                    <button id="pause-timer" class="btn-timer btn-pause" style="display: none;">Pause</button>
+                    <button id="reset-timer" class="btn-timer btn-reset" style="display: none;">Reset</button>
+                </div>
+            </div>
+            
+            <div class="stats-widget">
+                <h2 class="stats-title">📊 Today's Stats</h2>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-label">Sessions Completed</div>
+                    <div class="stat-value" id="sessions-today">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-label">Minutes Focused</div>
+                    <div class="stat-value" id="minutes-today">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-label">Total Sessions</div>
+                    <div class="stat-value" id="total-sessions">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="settings-widget">
+            <h2 class="settings-title">⚙️ Timer Settings</h2>
+            <form id="timer-settings">
+                <div class="setting-row">
+                    <label class="setting-label">Work Duration (minutes)</label>
+                    <input type="number" id="work-duration" value="25" min="1" max="60" class="setting-input">
+                </div>
+                <div class="setting-row">
+                    <label class="setting-label">Break Duration (minutes)</label>
+                    <input type="number" id="break-duration" value="5" min="1" max="30" class="setting-input">
+                </div>
+                <div class="setting-row">
+                    <label class="setting-label">Sound Alerts</label>
+                    <input type="checkbox" id="sound-alerts" checked class="setting-checkbox">
+                </div>
+                <button type="submit" class="btn-save">Save Settings</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Check authentication
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = localStorage.getItem('studyMateUser');
+            if (!user) {
+                window.location.href = 'login.html';
+            }
+            
+            // Logout
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('studyMateUser');
+                    window.location.href = 'login.html';
+                }
+            });
+            
+            loadStats();
+            loadSettings();
+        });
+        
+        // Timer functionality
+        let currentMode = 'work';
+        let timeLeft = 25 * 60;
+        let isRunning = false;
+        let timerInterval = null;
+        const circle = document.querySelector('.progress-ring-circle.current');
+        const radius = 140;
+        const circumference = radius * 2 * Math.PI;
+        
+        circle.style.strokeDasharray = `${circumference} ${circumference}`;
+        circle.style.strokeDashoffset = circumference;
+        
+        // Mode selector
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (isRunning) {
+                    alert('Please stop the timer before switching modes');
+                    return;
+                }
+                
+                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentMode = btn.dataset.mode;
+                resetTimer();
+            });
+        });
+        
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer-text').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const duration = currentMode === 'work' 
+                ? parseInt(localStorage.getItem('workDuration') || 25) * 60
+                : parseInt(localStorage.getItem('breakDuration') || 5) * 60;
+            
+            const progress = 1 - (timeLeft / duration);
+            const offset = circumference - (progress * circumference);
+            circle.style.strokeDashoffset = offset;
+            
+            document.getElementById('timer-mode').textContent = currentMode === 'work' ? 'WORK MODE' : 'BREAK MODE';
+        }
+        
+        document.getElementById('start-timer').addEventListener('click', () => {
+            isRunning = true;
+            document.getElementById('start-timer').style.display = 'none';
+            document.getElementById('pause-timer').style.display = 'inline-block';
+            document.getElementById('reset-timer').style.display = 'inline-block';
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    
+                    if (currentMode === 'work') {
+                        completedSession();
+                        alert('🎉 Session complete! Great work! Time for a break.');
+                    } else {
+                        alert('✅ Break complete! Ready to focus again?');
+                    }
+                    
+                    resetTimer();
+                }
+            }, 1000);
+        });
+        
+        document.getElementById('pause-timer').addEventListener('click', () => {
+            clearInterval(timerInterval);
+            isRunning = false;
+            document.getElementById('start-timer').style.display = 'inline-block';
+            document.getElementById('pause-timer').style.display = 'none';
+        });
+        
+        document.getElementById('reset-timer').addEventListener('click', () => {
+            if (confirm('Are you sure you want to reset the timer?')) {
+                resetTimer();
+            }
+        });
+        
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            
+            const duration = currentMode === 'work'
+                ? parseInt(localStorage.getItem('workDuration') || 25)
+                : parseInt(localStorage.getItem('breakDuration') || 5);
+            
+            timeLeft = duration * 60;
+            updateTimer();
+            document.getElementById('start-timer').style.display = 'inline-block';
+            document.getElementById('pause-timer').style.display = 'none';
+            document.getElementById('reset-timer').style.display = 'none';
+        }
+        
+        function completedSession() {
+            let stats = JSON.parse(localStorage.getItem('timerStats') || '{"sessionsToday": 0, "minutesToday": 0, "totalSessions": 0, "streak": 0, "lastDate": ""}');
+            const today = new Date().toDateString();
+            
+            // Calculate streak
+            if (stats.lastDate !== today) {
+                const lastDate = new Date(stats.lastDate);
+                const currentDate = new Date(today);
+                const diffTime = currentDate - lastDate;
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 1) {
+                    // Consecutive day - increment streak
+                    stats.streak = (stats.streak || 0) + 1;
+                } else if (diffDays > 1) {
+                    // Streak broken - reset to 1
+                    stats.streak = 1;
+                } else if (!stats.lastDate) {
+                    // First time - start streak
+                    stats.streak = 1;
+                }
+                
+                stats.sessionsToday = 0;
+                stats.minutesToday = 0;
+                stats.lastDate = today;
+            } else if (!stats.lastDate) {
+                // First session ever
+                stats.streak = 1;
+                stats.lastDate = today;
+            }
+            
+            const workDuration = parseInt(localStorage.getItem('workDuration') || 25);
+            stats.sessionsToday++;
+            stats.minutesToday += workDuration;
+            stats.totalSessions++;
+            
+            localStorage.setItem('timerStats', JSON.stringify(stats));
+            loadStats();
+        }
+        
+        function loadStats() {
+            const stats = JSON.parse(localStorage.getItem('timerStats') || '{"sessionsToday": 0, "minutesToday": 0, "totalSessions": 0}');
+            const today = new Date().toDateString();
+            
+            if (stats.lastDate !== today) {
+                stats.sessionsToday = 0;
+                stats.minutesToday = 0;
+            }
+            
+            document.getElementById('sessions-today').textContent = stats.sessionsToday;
+            document.getElementById('minutes-today').textContent = stats.minutesToday;
+            document.getElementById('total-sessions').textContent = stats.totalSessions;
+        }
+        
+        function loadSettings() {
+            const workDuration = localStorage.getItem('workDuration') || 25;
+            const breakDuration = localStorage.getItem('breakDuration') || 5;
+            const soundAlerts = localStorage.getItem('soundAlerts') !== 'false';
+            
+            document.getElementById('work-duration').value = workDuration;
+            document.getElementById('break-duration').value = breakDuration;
+            document.getElementById('sound-alerts').checked = soundAlerts;
+        }
+        
+        document.getElementById('timer-settings').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const workDuration = document.getElementById('work-duration').value;
+            const breakDuration = document.getElementById('break-duration').value;
+            const soundAlerts = document.getElementById('sound-alerts').checked;
+            
+            localStorage.setItem('workDuration', workDuration);
+            localStorage.setItem('breakDuration', breakDuration);
+            localStorage.setItem('soundAlerts', soundAlerts);
+            
+            resetTimer();
+            alert('✅ Settings saved successfully!');
+        });
+    </script>
+</body>
+</html>

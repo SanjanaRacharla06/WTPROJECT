@@ -1,0 +1,515 @@
+/* Define color variables for light theme (default) - Inspired by Notion & Todoist */
+:root {
+    --bg-color: #f7f8fa;
+    --widget-bg: #ffffff;
+    --text-color: #37352f;
+    --text-secondary: #787774;
+    --primary-color: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-light: #eef2ff;
+    --success-color: #10b981;
+    --success-hover: #059669;
+    --danger-color: #ef4444;
+    --danger-hover: #dc2626;
+    --warning-color: #f59e0b;
+    --border-color: #e5e7eb;
+    --done-color: #9ca3af;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+}
+
+/* Define color variables for dark theme - Inspired by Notion dark mode */
+[data-theme="dark"] {
+    --bg-color: #191919;
+    --widget-bg: #2d2d2d;
+    --text-color: #ebebeb;
+    --text-secondary: #9b9b9b;
+    --primary-color: #818cf8;
+    --primary-hover: #a5b4fc;
+    --primary-light: #312e81;
+    --success-color: #34d399;
+    --success-hover: #6ee7b7;
+    --danger-color: #f87171;
+    --danger-hover: #fca5a5;
+    --warning-color: #fbbf24;
+    --border-color: #404040;
+    --done-color: #6b7280;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* General Styles - Inspired by modern productivity apps */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-color);
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    margin: 0 0 1.25rem 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+h3 {
+    margin: 1.5rem 0 0.75rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--widget-bg);
+    color: var(--text-color);
+    font-size: 0.9375rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Layout - Inspired by Notion's clean dashboard */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background-color: var(--widget-bg);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+main {
+    padding: 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.dash-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.widget {
+    background-color: var(--widget-bg);
+    padding: 1.75rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+.widget:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+/* Circular Timer Styles - Inspired by Forest & Pomofocus */
+#timer-container {
+    text-align: center;
+}
+
+#timer-display-wrapper {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 2rem auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#timer-text {
+    position: absolute;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-color);
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.progress-ring-circle {
+    fill: transparent;
+    transition: stroke-dashoffset 0.3s linear, stroke 0.3s ease;
+    stroke-linecap: round;
+}
+
+/* --- Define colors for all 4 rings --- */
+.progress-ring-circle.bg {
+    stroke: var(--border-color);
+    stroke-width: 12;
+}
+
+.progress-ring-circle.break {
+    stroke: #d1d5db;
+    stroke-width: 12;
+}
+
+.progress-ring-circle.current {
+    stroke: var(--primary-color);
+    stroke-width: 12;
+}
+
+.progress-ring-circle.passed {
+    stroke: var(--success-color);
+    stroke-width: 12;
+    z-index: 1;
+    visibility: hidden;
+}
+
+/* --- Dark Mode Overrides for rings --- */
+[data-theme="dark"] .progress-ring-circle.bg {
+    stroke: #404040;
+}
+
+[data-theme="dark"] .progress-ring-circle.break {
+    stroke: #525252;
+}
+
+/* --- Break Mode Overrides --- */
+#timer-container.break-mode #timer-text {
+    color: var(--success-color);
+}
+
+#timer-container.break-mode .progress-ring-circle.current {
+    stroke: var(--success-color);
+}
+
+
+/* Specific Widgets - Modern button layouts */
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.timer-buttons button {
+    min-width: 90px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+}
+
+#subject-list, #task-list, #done-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+#subject-list li, #task-list li, #done-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+}
+
+#subject-list li:hover, #task-list li:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-color);
+    transform: translateX(4px);
+}
+
+#subject-list li {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#subject-list li.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+}
+
+#subject-list li.active:hover {
+    background-color: var(--primary-hover);
+    transform: translateX(4px);
+}
+
+#task-list li button, #done-list li button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0.25rem 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+#task-list li button:hover, #done-list li button:hover {
+    transform: scale(1.15);
+}
+
+#done-list li {
+    text-decoration: line-through;
+    color: var(--done-color);
+    background-color: transparent;
+    border-style: dashed;
+    opacity: 0.7;
+}
+
+#done-list li:hover {
+    opacity: 1;
+    background-color: var(--bg-color);
+}
+
+/* Quote Widget Style - Disabled (styles moved to dashboard.html inline) */
+/*
+#quote-widget {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--widget-bg) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+#quote-widget::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-size: 6rem;
+    color: var(--primary-color);
+    opacity: 0.1;
+    font-family: Georgia, serif;
+}
+
+#quote-text {
+    font-style: italic;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text-color);
+    position: relative;
+    z-index: 1;
+}
+
+#quote-author {
+    display: block;
+    text-align: right;
+    font-weight: 600;
+    font-style: normal;
+    margin-top: 1rem;
+    color: var(--primary-color);
+    font-size: 0.875rem;
+}
+
+#quote-author::before {
+    content: '— ';
+}
+*/
+
+/* Styles for list items */
+#subject-list li, #task-list li, #done-list li {
+    cursor: pointer;
+}
+
+#subject-list li:hover {
+    background-color: #f0f0f0;
+}
+
+[data-theme="dark"] #subject-list li:hover {
+    background-color: #333;
+}
+
+#subject-list li.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+[data-theme="dark"] #subject-list li.active {
+    background-color: var(--primary-hover);
+}
+
+
+/* Delete buttons */
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+/* Task list buttons */
+#task-list .complete-btn, #done-list .uncomplete-btn {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+#task-list .complete-btn:hover {
+    background-color: #27ae60;
+}
+
+#done-list .uncomplete-btn {
+    background-color: #f39c12;
+}
+
+#done-list .uncomplete-btn:hover {
+    background-color: #e67e22;
+}
+
+
+/* Timer Styles */
+/* .work-mode can be used by JS to flip visual states; no base overrides required here. */
+
+/* Initially hide pause/reset until start is clicked */
+.timer-buttons button {
+    display: none; /* Hide all buttons */
+}
+
+/* Show only the start button by default */
+#start-timer.visible,
+#pause-timer.visible,
+#reset-timer.visible {
+    display: inline-block; /* Show buttons with the 'visible' class */
+}
+
+/* Small override for quote author - DISABLED (styles in dashboard.html) */
+/*
+#quote-author {
+    color: var(--primary-color);
+}
+*/
+
+/* Badge Styles */
+#badges-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.badge {
+    font-size: 1.5rem;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: var(--bg-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative; /* For tooltip */
+}
+
+/* Simple tooltip for badge name */
+.badge::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%; /* Position above the badge */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+    z-index: 10;
+}
+
+.badge:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Header Button Grouping */
+header div {
+    display: flex;
+    gap: 10px;
+}
+
+/* Continuous Mode Button Style */
+#continuous-mode-btn {
+    background-color: #aaa; /* Neutral grey when off */
+}
+
+#continuous-mode-btn.active {
+    background-color: #2ecc71; /* Green when on */
+}
+
+#continuous-mode-btn.active:hover {
+    background-color: #27ae60;
+}

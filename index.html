@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Welcome</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+            color: white;
+            padding: 2rem;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .hero-buttons .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .hero-buttons .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .hero-buttons .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            max-width: 1200px;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .feature-card h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>📚 StudyMate</h1>
+            <p>Your Smart Study Companion for Better Productivity</p>
+            
+            <div class="hero-buttons">
+                <a href="login.html" class="btn">Get Started</a>
+                <a href="register.html" class="btn btn-secondary">Sign Up Free</a>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3>⏱️ Pomodoro Timer</h3>
+                    <p>Stay focused with 25-minute study sessions and automatic break reminders</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📋 Task Management</h3>
+                    <p>Organize your subjects and track tasks with simple to-do lists</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🏆 Gamification</h3>
+                    <p>Earn points, badges, and build study streaks to stay motivated</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💾 Offline Storage</h3>
+                    <p>All your data is saved locally - no account required to start</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

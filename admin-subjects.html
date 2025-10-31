@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Manage Subjects</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .admin-header h1 {
+            color: white;
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-badge {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .admin-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .admin-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        
+        .admin-nav a:hover {
+            background: rgba(255,255,255,0.15);
+            opacity: 1;
+        }
+        
+        .admin-nav a.active {
+            background: rgba(255,255,255,0.25);
+            opacity: 1;
+            font-weight: 600;
+        }
+        
+        main {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .widget {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .page-header h2 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .page-header p {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .subject-card {
+            padding: 1.75rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+            border-color: #3b82f6;
+        }
+        
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        
+        .subject-title {
+            color: #1e293b;
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        .category-badge {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            padding: 0.375rem 0.875rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .category-mathematics {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        
+        .category-science {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .category-language {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+        
+        .category-arts {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+        }
+        
+        .category-technology {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+        }
+        
+        .subject-description {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .subject-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.25rem;
+            border-top: 2px solid #f1f5f9;
+        }
+        
+        .student-count {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #475569;
+            font-weight: 600;
+        }
+        
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+        }
+        
+        .btn-logout {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .btn-logout:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: white;
+        }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-content h2 {
+            margin: 0 0 1.5rem 0;
+            color: #1e293b;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .modal-actions button {
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="admin-header">
+        <h1>
+            <div class="logo-badge">📚</div>
+            Manage Subjects
+        </h1>
+        <nav class="admin-nav">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-students.html">Students</a>
+            <a href="admin-subjects.html" class="active">Subjects</a>
+            <a href="admin-reports.html">Reports</a>
+            <div style="border-left: 2px solid rgba(255,255,255,0.3); height: 30px;"></div>
+            <button id="admin-logout" class="btn-logout">Logout</button>
+        </nav>
+    </header>   
+
+    <main>
+        <div class="widget">
+            <div class="page-header">
+                <div>
+                    <h2>Course Management</h2>
+                    <p>Manage available courses and subjects across the platform</p>
+                </div>
+                <button onclick="document.getElementById('add-modal').style.display='flex'" class="btn-success">+ Add Subject</button>
+            </div>
+            
+            <div id="subjects-grid" class="subjects-grid">
+                <!-- Subjects will be rendered here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Subject Modal -->
+    <div id="add-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Add New Subject</h2>
+            <form id="add-subject-form" novalidate>
+                <div class="form-group">
+                    <label>Subject Name</label>
+                    <input type="text" id="subject-name" placeholder="e.g., Advanced Mathematics" required>
+                    <div class="error-message" id="name-error">Subject name is required (minimum 3 characters)</div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="subject-desc" placeholder="Brief description of the subject..." rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="subject-category">
+                        <option value="Science">Science</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Language">Language</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Technology">Technology</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-success">Add Subject</button>
+                    <button type="button" onclick="document.getElementById('add-modal').style.display='none'" class="btn-danger">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Check admin authentication
+        window.addEventListener('DOMContentLoaded', () => {
+            const admin = localStorage.getItem('studyMateAdmin');
+            if (!admin) {
+                window.location.href = 'admin-login.html';
+            }
+            
+            loadSubjects();
+            
+            document.getElementById('admin-logout').addEventListener('click', () => {
+                if (confirm('Logout from admin panel?')) {
+                    localStorage.removeItem('studyMateAdmin');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+        
+        function loadSubjects() {
+            // Get real subjects created by students
+            const studentSubjects = JSON.parse(localStorage.getItem('studyMateSubjects') || '[]');
+            
+            // Convert student subjects to admin format
+            const subjects = studentSubjects.map(subject => {
+                return {
+                    id: subject.id || subject.name,
+                    name: subject.name,
+                    description: subject.description || 'Student created subject',
+                    category: subject.category || 'General',
+                    students: 1 // Each subject belongs to at least one student
+                };
+            });
+            
+            // Also get admin-created courses
+            const adminCourses = JSON.parse(localStorage.getItem('adminCourses') || '[]');
+            
+            // Merge both (avoid duplicates by name)
+            const allSubjects = [...adminCourses];
+            subjects.forEach(sub => {
+                if (!allSubjects.find(s => s.name === sub.name)) {
+                    allSubjects.push(sub);
+                }
+            });
+            
+            // Sync to adminCourses
+            localStorage.setItem('adminCourses', JSON.stringify(allSubjects));
+            
+            const grid = document.getElementById('subjects-grid');
+            
+            if (allSubjects.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: #64748b;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">📚</div>
+                        <div style="font-size: 1.25rem; font-weight: 600;">No subjects created yet</div>
+                        <div style="margin-top: 0.5rem;">Create subjects or wait for students to add them</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = allSubjects.map(subject => `
+                <div class="subject-card">
+                    <div class="subject-header">
+                        <h3 class="subject-title">${subject.name}</h3>
+                        <span class="category-badge category-${subject.category.toLowerCase()}">${subject.category}</span>
+                    </div>
+                    <p class="subject-description">${subject.description}</p>
+                    <div class="subject-footer">
+                        <span class="student-count">
+                            <span style="font-size: 1.25rem;">👥</span>
+                            <span>${subject.students || 0} students</span>
+                        </span>
+                        <button onclick="deleteSubject('${subject.id}')" class="btn-danger">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function deleteSubject(id) {
+            if (!confirm('Delete this subject? This action cannot be undone.')) return;
+            
+            let subjects = JSON.parse(localStorage.getItem('adminCourses') || '[]');
+            subjects = subjects.filter(s => s.id !== id);
+            localStorage.setItem('adminCourses', JSON.stringify(subjects));
+            loadSubjects();
+        }
+        
+        // Add subject form validation
+        document.getElementById('add-subject-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('subject-name').value.trim();
+            const desc = document.getElementById('subject-desc').value.trim();
+            const category = document.getElementById('subject-category').value;
+            
+            if (name.length < 3) {
+                document.getElementById('name-error').classList.add('show');
+                return;
+            } else {
+                document.getElementById('name-error').classList.remove('show');
+            }
+            
+            let subjects = JSON.parse(localStorage.getItem('adminCourses') || '[]');
+            const newSubject = {
+                id: Date.now().toString(),
+                name: name,
+                description: desc || 'No description provided',
+                category: category,
+                students: 0
+            };
+            subjects.push(newSubject);
+            localStorage.setItem('adminCourses', JSON.stringify(subjects));
+            
+            document.getElementById('add-modal').style.display = 'none';
+            document.getElementById('add-subject-form').reset();
+            loadSubjects();
+        });
+    </script>
+</body>
+</html>

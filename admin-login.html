@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .admin-login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 50%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animated grid pattern */
+        .admin-login-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 20s linear infinite;
+        }
+        
+        @keyframes grid-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .admin-login-container::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -250px;
+            right: -250px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .admin-content {
+            display: flex;
+            width: 100%;
+            max-width: 1320px;
+            margin: auto;
+            align-items: center;
+            gap: 4rem;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .admin-illustration {
+            flex: 1;
+            display: none;
+            color: white;
+        }
+        
+        .admin-illustration h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .admin-illustration p {
+            font-size: 1.125rem;
+            opacity: 1;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            color: #ffffff;
+        }
+        
+        .admin-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .admin-feature {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1.5rem 1.75rem;
+            border-radius: 14px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            min-height: 88px;
+        }
+        
+        .admin-feature:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(8px);
+        }
+        
+        .admin-feature-icon {
+            font-size: 2rem;
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .emoji-fix {
+            position: relative;
+            top: 2px; /* You might need to adjust this value (e.g., 3px) */
+        }
+        
+        .admin-feature-text {
+            flex: 1;
+        }
+        
+        .admin-feature-text h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.375rem;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        
+        .admin-feature-text p {
+            font-size: 0.875rem;
+            opacity: 1;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .admin-login-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .admin-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .admin-badge {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.25rem;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+            position: relative;
+        }
+        
+        .admin-badge::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #10b981;
+            border-radius: 50%;
+            bottom: -2px;
+            right: -2px;
+            border: 3px solid rgba(255, 255, 255, 0.98);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .admin-header h1 {
+            color: #1a202c;
+            font-size: 1.875rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .admin-header p {
+            color: #718096;
+            font-size: 0.9375rem;
+        }
+        
+        .security-notice {
+            background: #eff6ff;
+            border: 2px solid #dbeafe;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .security-notice-icon {
+            font-size: 1.25rem;
+            color: #3b82f6;
+        }
+        
+        .security-notice-text {
+            flex: 1;
+            font-size: 0.8125rem;
+            color: #1e40af;
+            font-weight: 500;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.875rem;
+            letter-spacing: 0.3px;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            font-size: 1.125rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.9375rem;
+            transition: all 0.2s ease;
+            background: #f7fafc;
+            color: #2d3748;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: #a0aec0;
+        }
+        
+        .error-message {
+            color: #f56565;
+            font-size: 0.8125rem;
+            margin-top: 0.5rem;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .error-message.show {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .error-message::before {
+            content: '⚠';
+        }
+        
+        .btn-admin {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            letter-spacing: 0.3px;
+            margin-top: 0.5rem;
+        }
+        
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn-admin:active {
+            transform: translateY(0);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            color: #a0aec0;
+            font-size: 0.875rem;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        
+        .divider span {
+            padding: 0 1rem;
+        }
+        
+        .link-text {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #718096;
+            font-size: 0.9375rem;
+        }
+        
+        .link-text a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .link-text a:hover {
+            color: #1e40af;
+        }
+        
+        @media (min-width: 1024px) {
+            .admin-illustration {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .admin-login-box {
+                padding: 2rem 1.5rem;
+            }
+            
+            .admin-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .admin-badge {
+                width: 56px;
+                height: 56px;
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-container">
+        <div class="admin-content">
+            <div class="admin-illustration">
+                <h2>Admin Control Center 🛡️</h2>
+                <p>Manage your StudyMate platform with powerful administrative tools and real-time analytics.</p>
+                <div class="admin-features">
+                    <div class="admin-feature">
+                        <div class="admin-feature-icon">👥</div>
+                        <div class="admin-feature-text" style="margin-top: -3%;">
+                            <h3>Student Management</h3>
+                            <p>Monitor and manage all registered students</p>
+                        </div>
+                    </div>
+                    <div class="admin-feature">
+                        <div class="admin-feature-icon">📊</div>
+                        <div class="admin-feature-text" style="margin-top: -3%;">
+                            <h3>Analytics Dashboard</h3>
+                            <p>View detailed reports and statistics</p>
+                        </div>
+                    </div>
+                    <div class="admin-feature">
+                        <div class="admin-feature-icon">📚</div>
+                        <div class="admin-feature-text" style="margin-top: -3%;">
+                            <h3>Course Management</h3>
+                            <p>Create and organize study subjects</p>
+                        </div>
+                    </div>
+                    <div class="admin-feature">
+                        <div class="admin-feature-icon">⚙️</div>
+                        <div class="admin-feature-text" style="margin-top: -3%;">
+                            <h3>System Settings</h3>
+                            <p>Configure platform preferences</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-login-box">
+                <div class="admin-header">
+                    <div class="admin-badge">🔐</div>
+                    <h1>Admin Access</h1>
+                    <p>Secure administrator authentication</p>
+                </div>
+                
+                <form id="admin-login-form" novalidate>
+                    <div class="form-group">
+                        <label for="admin-email">Admin Email</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" id="admin-email" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="error-message" id="email-error">Please enter a valid admin email</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="admin-password">Admin Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔑</span>
+                            <input type="password" id="admin-password" name="password" placeholder="Enter admin password" required>
+                        </div>
+                        <div class="error-message" id="password-error">Password is required</div>
+                    </div>
+                    
+                    <button type="submit" class="btn-admin">Access Admin Panel →</button>
+                </form>
+                
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                
+                <div class="link-text">
+                    <a href="login.html">← Back to Student Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Admin credentials (in real app, this would be server-side)
+        const ADMIN_CREDENTIALS = {
+            email: 'admin@studymate.com',
+            password: 'admin123'
+        };
+        
+        const form = document.getElementById('admin-login-form');
+        const emailInput = document.getElementById('admin-email');
+        const passwordInput = document.getElementById('admin-password');
+        const emailError = document.getElementById('email-error');
+        const passwordError = document.getElementById('password-error');
+        
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.com$/;
+            return emailRegex.test(email);
+        }
+        
+        emailInput.addEventListener('blur', () => {
+            if (!validateEmail(emailInput.value)) {
+                emailError.classList.add('show');
+                emailInput.style.borderColor = '#f56565';
+            } else {
+                emailError.classList.remove('show');
+                emailInput.style.borderColor = '#48bb78';
+            }
+        });
+        
+        passwordInput.addEventListener('blur', () => {
+            if (passwordInput.value.length === 0) {
+                passwordError.classList.add('show');
+                passwordInput.style.borderColor = '#f56565';
+            } else {
+                passwordError.classList.remove('show');
+                passwordInput.style.borderColor = '#48bb78';
+            }
+        });
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            if (!validateEmail(emailInput.value)) {
+                emailError.classList.add('show');
+                emailInput.style.borderColor = '#f56565';
+                isValid = false;
+            }
+            
+            if (passwordInput.value.length === 0) {
+                passwordError.classList.add('show');
+                passwordInput.style.borderColor = '#f56565';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Check credentials
+                if (emailInput.value === ADMIN_CREDENTIALS.email && 
+                    passwordInput.value === ADMIN_CREDENTIALS.password) {
+                    
+                    const adminData = {
+                        email: emailInput.value,
+                        role: 'admin',
+                        loginTime: new Date().toISOString()
+                    };
+                    localStorage.setItem('studyMateAdmin', JSON.stringify(adminData));
+                    window.location.href = 'admin-dashboard.html';
+                } else {
+                    alert('❌ Invalid admin credentials!\n\nDemo Credentials:\n📧 Email: admin@studymate.com\n🔑 Password: admin123');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
